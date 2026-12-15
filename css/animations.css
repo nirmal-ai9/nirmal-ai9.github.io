@@ -1,1 +1,19 @@
+/* Extracted from the original css/base.css. */
 
+@keyframes slowzoom {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: .2;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
