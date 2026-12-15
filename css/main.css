@@ -1,5 +1,11 @@
-/* Main stylesheet — imports stay in cascade order. */
-@import url("./base.css");
-@import url("./polish.css");
-@import url("./chaos.css");
-@import url("./cinematic.css");
+/* CSS entry point. Existing HTML pages can keep importing this file. */
+@import url("./base/reset.css");
+@import url("./base/layout.css");
+@import url("./components/navigation.css");
+@import url("./components/buttons.css");
+@import url("./sections/hero.css");
+@import url("./sections/content.css");
+@import url("./sections/projects.css");
+@import url("./sections/footer.css");
+@import url("./responsive.css");
+@import url("./animations.css");
