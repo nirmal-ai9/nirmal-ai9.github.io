@@ -1,1 +1,81 @@
+/* Extracted from the original css/base.css. */
 
+.button {
+  border: 1px solid #ffffff65;
+  padding: 15px 19px;
+  font-family: "Press Start 2P";
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  transition: .2s;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+}
+
+.primary {
+  background: #a6eb76;
+  color: #172313;
+  border-color: #c8ffa3;
+  box-shadow: 5px 5px #436c35;
+}
+
+.glass {
+  background: #10181188;
+  color: #f5f4e9;
+  backdrop-filter: blur(10px);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #a8ed7b;
+  font: 9px "Press Start 2P";
+  border-bottom: 1px solid #a8ed7b;
+  padding-bottom: 9px;
+}
+
+.open-arrow {
+  font-size: 28px;
+  color: #a5e97b;
+}
+
+.chest {
+  margin-top: 12px;
+  padding: 18px;
+  background: #27351f;
+  border: 1px dashed #91c46f;
+  color: #eaf4e3;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.chest>span {
+  font-size: 30px;
+}
+
+.chest b {
+  font: 9px "Press Start 2P";
+}
+
+.chest small {
+  width: 100%;
+  padding-left: 45px;
+  color: #a8b89f;
+}
+
+.chest:hover {
+  background: #34472a;
+}
+
+.chest-result {
+  color: #b9f28d;
+  font-size: 14px;
+  min-height: 22px;
+}

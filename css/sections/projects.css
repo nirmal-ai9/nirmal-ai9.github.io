@@ -1,1 +1,142 @@
+/* Extracted from the original css/base.css. */
 
+.project-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+}
+
+.project {
+  display: block;
+  background: #1a211b;
+  border: 1px solid #354435;
+  overflow: hidden;
+  transition: transform .25s,border-color .25s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: #9fe870;
+}
+
+.project-large {
+  grid-row: span 2;
+}
+
+.project-art {
+  height: 250px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.project-large .project-art {
+  height: 420px;
+}
+
+.debug-art {
+  background: radial-gradient(ellipse at 50% 48%,#296344,#142c22 65%,#0e1712);
+}
+
+.terminal {
+  width: min(75%,420px);
+  background: #101812;
+  border: 1px solid #76b66a;
+  box-shadow: 12px 12px #08100b;
+  padding: 0 0 22px;
+  transform: rotate(-4deg);
+  transition: .3s;
+}
+
+.project:hover .terminal {
+  transform: rotate(0) scale(1.04);
+}
+
+.terminal-bar {
+  height: 35px;
+  border-bottom: 1px solid #36543a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.terminal-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ce878;
+}
+
+.terminal-bar span {
+  margin-left: auto;
+  color: #83977d;
+  font: 8px monospace;
+}
+
+.terminal-text {
+  font: 13px/2 monospace;
+  padding: 23px;
+  color: #c3d5bc;
+}
+
+.terminal-text b {
+  color: #ffb46b;
+}
+
+.terminal-text span {
+  color: #9fee7d;
+}
+
+.terminal-progress {
+  height: 5px;
+  background: #273c2b;
+  margin-top: 15px;
+}
+
+.terminal-progress i {
+  display: block;
+  width: 78%;
+  height: 100%;
+  background: #91df70;
+}
+
+.art-label {
+  position: absolute;
+  left: 18px;
+  bottom: 15px;
+  color: #e1f4d4;
+}
+
+.type-art {
+  background: linear-gradient(140deg,#20254b,#4b5ca3 55%,#9cb6ed);
+}
+
+.lab-art {
+  background: linear-gradient(140deg,#392c18,#94642e 60%,#f1c36d);
+}
+
+.project-info {
+  padding: 22px 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-type {
+  font-size: 8px;
+  color: #8fbc78;
+}
+
+.project-info h3 {
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  margin: 8px 0 3px;
+}
+
+.project-info p {
+  color: #aeb9a8;
+  font-size: 14px;
+  margin: 0;
+}
