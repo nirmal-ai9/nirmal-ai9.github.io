@@ -1,1 +1,179 @@
+/* Extracted from the original css/base.css. */
 
+.wrap {
+  width: min(1160px,calc(100% - 48px));
+  margin: auto;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: .6fr 1.6fr .7fr;
+  gap: 35px;
+  padding-top: 115px;
+  padding-bottom: 120px;
+  align-items: center;
+}
+
+.intro-tag {
+  color: #8fca6b;
+}
+
+.intro-main h2,.section-top h2,.fun h2 {
+  font-size: clamp(36px,5vw,64px);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+  margin: 14px 0 20px;
+}
+
+.intro-main h2 em,.section-top h2 em,.fun h2 em,.stats-inner h2 em {
+  font-style: normal;
+  color: #a6e87a;
+}
+
+.intro-main p,.fun-left p {
+  max-width: 600px;
+  color: #b8c2b3;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.intro-side {
+  border-left: 1px solid #40513d;
+  padding: 20px 0 20px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro-side span {
+  font: 8px "Press Start 2P";
+  color: #85917e;
+}
+
+.intro-side strong {
+  font-size: 19px;
+  color: #e7f5dc;
+}
+
+.intro-side small {
+  color: #879584;
+}
+
+.world-strip {
+  height: 590px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.world-strip:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0b110c 0%,#0b110cdd 38%,#0b110c15 100%),linear-gradient(0deg,#101511 0%,transparent 25%,transparent 80%,#101511 100%);
+}
+
+.builds {
+  padding-top: 110px;
+  padding-bottom: 120px;
+}
+
+.section-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 38px;
+}
+
+.section-top h2 {
+  margin-bottom: 0;
+}
+
+.stats-band {
+  background: #c3f28e;
+  color: #182314;
+  padding: 46px 0;
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3,1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.stats-inner .intro-tag {
+  color: #486b36;
+}
+
+.stats-inner h2 {
+  font-size: 32px;
+  line-height: 1;
+  margin: 12px 0 0;
+  letter-spacing: -2px;
+}
+
+.stats-inner h2 em {
+  color: #4a7835;
+}
+
+.fun {
+  padding-top: 115px;
+  padding-bottom: 125px;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 60px;
+}
+
+.fun h2 {
+  font-size: clamp(44px,6vw,72px);
+}
+
+.achievements {
+  display: grid;
+  gap: 10px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1a231b;
+  border: 1px solid #354735;
+  padding: 15px 17px;
+}
+
+.achievement div {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+}
+
+.achievement b {
+  font: 9px "Press Start 2P";
+  color: #e9f3e1;
+}
+
+.achievement small {
+  color: #9aa896;
+  font-size: 12px;
+}
+
+.final-scene {
+  height: 560px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
