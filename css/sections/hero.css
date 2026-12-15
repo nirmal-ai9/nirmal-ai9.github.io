@@ -1,1 +1,115 @@
+/* Extracted from the original css/base.css. */
 
+.hero {
+  height: min(850px,100svh);
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 100px max(24px,calc((100% - 1160px)/2)) 80px;
+  overflow: hidden;
+}
+
+.hero-image,.hero-shade,.final-bg,.final-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  background: url("assets/overworld-sunset.webp") center 48%/cover;
+  transform: scale(1.04);
+  animation: slowzoom 18s ease-in-out infinite alternate;
+}
+
+.hero-shade {
+  background: linear-gradient(90deg,#0a110deF 0%,#0a110dbb 48%,#0a110d15 100%),linear-gradient(0deg,#101511 0%,transparent 34%,#10151155 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.tiny-label,.intro-tag,.pretitle,.section-note,.project-type,.art-label,.world-coords,.scroll-cue,.stat span,.unlocked {
+  font-family: "Press Start 2P",monospace;
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: .7px;
+}
+
+.hero h1 {
+  font-size: clamp(64px,10vw,132px);
+  line-height: .8;
+  letter-spacing: -.09em;
+  margin: 0 0 28px;
+  font-weight: 700;
+  text-shadow: 0 7px 30px #0008;
+}
+
+.hero h1 span {
+  color: #a7ed78;
+}
+
+.hero-copy {
+  font-size: clamp(17px,2vw,21px);
+  line-height: 1.55;
+  color: #e2e8d7;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.world-coords {
+  position: absolute;
+  right: max(24px,calc((100% - 1160px)/2));
+  top: 115px;
+  color: #e8f1dc;
+  text-align: right;
+}
+
+.world-coords span {
+  color: #a9e986;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 38px;
+  left: max(24px,calc((100% - 1160px)/2));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dce7d2;
+}
+
+.scroll-cue span {
+  height: 30px;
+  width: 1px;
+  background: #a9e986;
+}
+
+.hero-sticker {
+  position: absolute;
+  right: 13%;
+  bottom: 18%;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #b2f27d;
+  color: #172313;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 17px "Press Start 2P";
+  transform: rotate(11deg);
+  box-shadow: 6px 7px #3d6234;
+}
+
+.hero-sticker small {
+  font-size: 9px;
+}
