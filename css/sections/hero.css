@@ -16,7 +16,7 @@
 }
 
 .hero-image {
-  background: url("assets/overworld-sunset.webp") center 48%/cover;
+  background: url("../../assets/overworld-sunset.webp") center 48%/cover;
   transform: scale(1.04);
   animation: slowzoom 18s ease-in-out infinite alternate;
 }
