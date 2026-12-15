@@ -1,212 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="google-site-verification" content="SWZjLPPT9XOmK1D6qw-5ehnOCJLxgMNhEYzSn8yr6-Q" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nirmal — developer, builder, debugger, professional button-pusher.">
-  <meta name="theme-color" content="#080808">
-  <title>Nirmal | Frontend Developer</title>
-  <link rel="icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <meta name="description" content="Nirmal — student, frontend developer, and professional idea collector.">
+  <title>Nirmal.exe — Enter My World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot-inner">
-      <div class="boot-logo">N/</div>
-      <div class="boot-line"><span id="bootText">initializing questionable ideas...</span><b id="bootPct">0%</b></div>
-      <div class="boot-bar"><i id="bootBar"></i></div>
-    </div>
-  </div>
-
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Nirmal home"><span>N/</span> NIRMAL.EXE</a>
-    <nav>
-      <a href="#quest">quest</a>
-      <a href="#builds">builds</a>
-      <a href="#lab">lab</a>
-    </nav>
-    <button class="sound-button" id="soundButton" type="button" aria-label="Toggle sound effects">SFX: ON</button>
+  <div class="noise"></div>
+  <header class="nav">
+    <a class="logo" href="#top"><span class="logo-cube">N</span> NIRMAL<span>.EXE</span></a>
+    <div class="nav-right"><span class="live-dot"></span><span>WORLD ONLINE</span><a href="https://github.com/nirmal-ai9" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
   </header>
 
-  <main id="main-content" id="top">
+  <main id="top">
     <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="blink-dot"></span> HUMAN DETECTED / DEVELOPER MODE</div>
-        <h1>I make websites<br>that <span>refuse</span><br>to be boring.</h1>
-        <p class="hero-sub">Part developer. Part debugger. Part “wait… what if I tried this?”</p>
-        <div class="hero-buttons">
-          <a class="btn primary" href="#builds">See the chaos <b>↓</b></a>
-          <button class="btn secondary" id="surpriseButton" type="button">Do something weird <b>✦</b></button>
-        </div>
-        <div class="tiny-stats">
-          <span><b>∞</b> ideas pending</span>
-          <span><b>1000+</b> commits somewhere</span>
-          <span><b>0</b> interest in boring gradients</span>
-        </div>
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="tiny-label"><span class="blink">✦</span> A SMALL CORNER OF THE INTERNET</div>
+        <p class="pretitle">PLAYER ONE / FRONTEND DEVELOPER</p>
+        <h1>HEY, I'M<br><span>NIRMAL.</span></h1>
+        <p class="hero-copy">I build things on the internet.<br>Sometimes useful. Sometimes unreasonably cool.</p>
+        <div class="hero-actions"><a class="button primary" href="#builds">ENTER MY WORLD <span>↓</span></a><button class="button glass" id="surpriseBtn">SURPRISE ME ✦</button></div>
       </div>
-
-      <div class="hero-console">
-        <div class="console-window">
-          <div class="window-bar"><span></span><span></span><span></span><label>nirmal@localhost ~</label></div>
-          <div class="console-body" id="consoleBody">
-            <p><i>nirmal@web</i>:~$ whoami</p>
-            <p class="green">a student who ships things</p>
-            <p><i>nirmal@web</i>:~$ ./personality --verbose</p>
-            <p>curious........ <b>██████████</b> 100%</p>
-            <p>debugging...... <b>█████████░</b> 92%</p>
-            <p>sleeping....... <b>██░░░░░░░░</b> 18%</p>
-            <p>overengineering. <b>██████████</b> 100%</p>
-            <p><i>nirmal@web</i>:~$ <span class="cursor">▋</span></p>
-          </div>
-          <div class="console-command"><span>TRY:</span><button data-cmd="coffee">coffee --status</button><button data-cmd="mood">git mood</button><button data-cmd="secret">sudo surprise</button></div>
-        </div>
-        <div class="sticker sticker-a">NO AI AVATAR<br>JUST VIBES</div>
-        <div class="sticker sticker-b">// 100% REAL CODE</div>
-      </div>
+      <div class="world-coords">SECTOR 01 · THE OVERWORLD<br><span>SEED: NIRMAL-2026</span></div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
     </section>
 
-    <section class="marquee"><div><span>BUILD</span><b>✦</b><span>BREAK</span><b>✦</b><span>FIX</span><b>✦</b><span>SHIP</span><b>✦</b><span>REPEAT</span><b>✦</b><span>BUILD</span><b>✦</b><span>BREAK</span><b>✦</b><span>FIX</span><b>✦</b><span>SHIP</span><b>✦</b></div></section>
-
-    <section class="quest section" id="quest">
-      <div class="section-label">01 / THE QUEST</div>
-      <div class="quest-grid">
-        <div>
-          <h2>Not a résumé.<br><em>A little universe.</em></h2>
-          <p class="section-copy">I’d rather show you what I build than list 37 adjectives about myself. So this page is the playground: projects, experiments, questionable UI decisions and a few hidden buttons.</p>
-        </div>
-        <div class="quest-card" id="questCard">
-          <span class="card-top">CURRENT MISSION</span>
-          <strong id="missionText">Make the next thing 10% weirder.</strong>
-          <button id="missionButton" type="button">New mission ↻</button>
-          <small>difficulty: unnecessarily fun</small>
-        </div>
-      </div>
+    <section class="intro wrap">
+      <div class="intro-tag">01 / QUICK INTRO</div>
+      <div class="intro-main"><h2>Not a company.<br><em>Just me, building stuff.</em></h2><p>I'm Nirmal — a student who loves frontend development, weird experiments, and turning “what if?” into actual projects. I learn by building, break things, fix them, and repeat.</p><a class="text-link" href="https://github.com/nirmal-ai9" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a></div>
+      <div class="intro-side"><div class="pixel-face">:D</div><span>CURRENT MOOD</span><strong>BUILD MODE</strong><small>Probably debugging something.</small></div>
     </section>
 
-    <section class="builds section" id="builds">
-      <div class="section-label">02 / THE BUILDS</div>
-      <div class="build-intro"><h2>Things I actually<br><em>made.</em></h2><p>Click a project. Pretend you're the client. Judge accordingly.</p></div>
+    <section class="world-strip">
+      <div class="strip-image"></div><div class="strip-copy"><span class="tiny-label">MY NATURAL HABITAT</span><h2>Explore.<br>Experiment.<br><span>Repeat.</span></h2><p>One idea turns into a project. One project turns into 47 new ideas. You know how it goes.</p></div>
+      <div class="strip-coordinate">BIOME: CREATIVE CHAOS</div>
+    </section>
+
+    <section class="builds wrap" id="builds">
+      <div class="section-top"><div><div class="intro-tag">02 / THE GOOD STUFF</div><h2>Things I've <em>built.</em></h2></div><div class="section-note">NO MOCKUPS. REAL PROJECTS.<br>MADE BY ME, BLOCK BY BLOCK.</div></div>
       <div class="project-grid">
-        <a class="project-card featured"
-           href="https://nirmal-ai9.github.io/DebugAI/">
-          <div class="project-number">01</div>
-          <div class="project-type">AI TOOL / JS</div>
-          <h3>DebugAI</h3>
-          <p>Give it code, requirements or an error. Let the machine help you untangle the mess.</p>
-          <div class="project-footer">
-            <span>the serious one</span>
-            <span>launch ↗</span>
-          </div>
+        <a class="project project-large" href="https://nirmal-ai9.github.io/DebugAI/" target="_blank" rel="noreferrer">
+          <div class="project-art debug-art"><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i><span>debugai.exe</span></div><div class="terminal-text"><b>BUG FOUND.</b><br>Tracing the chaos...<br><span>FIX GENERATED ✓</span><div class="terminal-progress"><i></i></div></div></div><span class="art-label">TOOL / 001</span></div>
+          <div class="project-info"><div><span class="project-type">THE DEBUGGING SIDEKICK</span><h3>DebugAI</h3><p>Find the fix, not just the bug.</p></div><span class="open-arrow">↗</span></div>
         </a>
-      
-        <a class="project-card purple"
-           href="https://github.com/nirmal-ai9/JavaScript-challenges">
-          <div class="project-number">02</div>
-          <div class="project-type">CLI / OPEN SOURCE</div>
-          <h3>JavaScript<br>Challenges</h3>
-          <p>Terminal-based challenges for people who enjoy making JavaScript suffer productively.</p>
-          <div class="project-footer">
-            <span>repo</span>
-            <span>inspect ↗</span>
-          </div>
+        <a class="project" href="https://nirmal-ai9.github.io/TypeFlow/" target="_blank" rel="noreferrer">
+          <div class="project-art type-art"><div class="type-visual">type<span>_</span><br>faster.</div><span class="art-label">WEB APP / 002</span></div>
+          <div class="project-info"><div><span class="project-type">KEYBOARD GO BRRR</span><h3>TypeFlow</h3><p>Typing practice, with a pulse.</p></div><span class="open-arrow">↗</span></div>
         </a>
-      
-        <a class="project-card blue"
-           href="https://nirmal-ai9.github.io/TypeFlow/">
-          <div class="project-number">03</div>
-          <div class="project-type">WEB APP</div>
-          <h3>TypeFlow</h3>
-          <p>Typing speed without the corporate “productivity dashboard” energy.</p>
-          <div class="project-footer">
-            <span>fast fingers</span>
-            <span>launch ↗</span>
-          </div>
-        </a>
-      
-        <a class="project-card orange"
-           href="https://nirmal-ai9.github.io/Inflation-calculator/">
-          <div class="project-number">04</div>
-          <div class="project-type">WEB APP</div>
-          <h3>Inflation<br>Calculator</h3>
-          <p>Because future-you deserves to know why present-you is confused.</p>
-          <div class="project-footer">
-            <span>money math</span>
-            <span>launch ↗</span>
-          </div>
+        <a class="project" href="https://github.com/nirmal-ai9" target="_blank" rel="noreferrer">
+          <div class="project-art lab-art"><div class="lab-orb">✳</div><div class="lab-caption">EXPERIMENT<br>IN PROGRESS</div><span class="art-label">THE LAB / 003</span></div>
+          <div class="project-info"><div><span class="project-type">SIDE QUESTS</span><h3>More experiments</h3><p>Little tools, prototypes & chaos.</p></div><span class="open-arrow">↗</span></div>
         </a>
       </div>
     </section>
 
-    <section class="lab section" id="lab">
-      <div class="section-label">03 / THE LAB</div>
-      <div class="lab-head"><h2>Press buttons.<br><em>Obviously.</em></h2><p>These do not improve your productivity. They do improve the website.</p></div>
-      <div class="lab-grid">
-        <div class="toy-card" id="terminalToy">
-          <div class="toy-title">MINI TERMINAL</div>
-          <div class="mini-terminal" id="miniTerminal"><span>guest@NIRMAL</span>:~$ <b>help</b><br><small>try: <u>hello</u>, <u>joke</u>, <u>clear</u></small></div>
-          <input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="type a command…">
-        </div>
-        <div class="toy-card counter-card">
-          <div class="toy-title">USELESS COUNTER</div>
-          <div class="counter-number" id="counterNumber">000000</div>
-          <p>Times someone clicked this for absolutely no reason.</p>
-          <button class="btn secondary" id="counterButton" type="button">I am someone</button>
-        </div>
-        <div class="toy-card color-card" id="colorToy">
-          <div class="toy-title">VIBE GENERATOR</div>
-          <div class="vibe-orb" id="vibeOrb"><span id="vibeWord">CURIOUS</span></div>
-          <button class="btn secondary" id="vibeButton" type="button">Change my vibe ✦</button>
-        </div>
-      </div>
+    <section class="stats-band">
+      <div class="wrap stats-inner"><div><span class="intro-tag">CURRENT PLAYER STATS</span><h2>Grinding the <em>craft.</em></h2></div><div class="stat"><strong>105</strong><span>MERGED PRs</span></div><div class="stat"><strong>∞</strong><span>IDEAS IN INVENTORY</span></div><div class="stat"><strong>₹0</strong><span>SPENT SO FAR</span></div></div>
     </section>
 
-    <section class="finale section">
-      <div class="final-card">
-        <div class="final-glow"></div>
-        <p class="section-label">FINAL BOSS</p>
-        <h2>Okay, you made it.<br><span>Now go build something.</span></h2>
-        <p>And if you found the secret, you officially get bragging rights.</p>
-        <div class="final-actions"><a class="btn primary" href="mailto:nirmal942894@gmail.com">Say hi ↗</a><a class="btn secondary" href="https://github.com/nirmal-ai9" target="_blank" rel="noopener">Stalk the code ↗</a></div>
-        <div class="easter-egg" id="easterEgg">↑ ↑ ↓ ↓ ← → ← → B A</div>
-      </div>
+    <section class="final-scene">
+      <div class="final-bg"></div><div class="final-overlay"></div>
+      <div class="final-content"><span class="tiny-label">END OF THIS LITTLE TOUR</span><h2>Wanna see<br>what I build next?</h2><a class="button primary" href="https://github.com/nirmal-ai9" target="_blank" rel="noreferrer">FOLLOW THE BUILDS ↗</a><p>Made with curiosity, pixels & an unreasonable amount of JavaScript.</p></div>
     </section>
   </main>
-
-
-    <section class="section nonsense-section" id="nonsense">
-      <div class="nonsense-card reveal">
-        <div class="nonsense-copy">
-          <p class="kicker">IMPORTANT RESEARCH</p>
-          <h2>Things I definitely<br><span>didn't procrastinate on.</span></h2>
-          <p>Peer-reviewed by absolutely nobody. Somehow still accurate.</p>
-        </div>
-        <div class="nonsense-list">
-          <button type="button" class="nonsense-item" data-nonsense="debug">
-            <span>01</span><b>“It works on my machine.”</b><em>CLASSIC</em>
-          </button>
-          <button type="button" class="nonsense-item" data-nonsense="coffee">
-            <span>02</span><b>Coffee → Code → Coffee → Bug</b><em>LOOP</em>
-          </button>
-          <button type="button" class="nonsense-item" data-nonsense="css">
-            <span>03</span><b>Centering a div builds character.</b><em>FACT</em>
-          </button>
-          <button type="button" class="nonsense-item" data-nonsense="deploy">
-            <span>04</span><b>Deploying at 2 AM is never suspicious.</b><em>TRUST</em>
-          </button>
-        </div>
-      </div>
-    </section>
-
-  <footer><span>N/</span><p>Made with JavaScript, curiosity & questionable amounts of coffee.</p><a href="#top">top ↑</a></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <footer><a class="logo" href="#top"><span class="logo-cube">N</span> NIRMAL<span>.EXE</span></a><span>© 2026 · RESPAWN AND REPEAT.</span><a href="#top">BACK TO SPAWN ↑</a></footer>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
