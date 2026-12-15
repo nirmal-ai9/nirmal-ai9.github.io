@@ -128,7 +128,7 @@
 }
 
 .final-bg {
-  background: url("assets/cherry-village-night.webp") center/cover;
+  background: url("../../assets/cherry-village-night.webp") center/cover;
   filter: saturate(.85);
 }
 
