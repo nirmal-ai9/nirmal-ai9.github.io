@@ -1,1 +1,991 @@
 
+/* BASE STYLES */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #101511;
+  color: #f4f2e8;
+  font-family: "Space Grotesk",sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  width: min(1160px,calc(100% - 48px));
+  margin: auto;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.nav {
+  height: 74px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(24px,calc((100% - 1160px)/2));
+  border-bottom: 1px solid #ffffff24;
+  background: linear-gradient(#0a100c99,transparent);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo>span:last-child {
+  color: #9fe870;
+}
+
+.logo-cube {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  background: #8ed65c;
+  color: #142010;
+  font-family: "Press Start 2P";
+  font-size: 12px;
+  box-shadow: 4px 4px #395b2e;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4dfcd;
+}
+
+.nav-right a {
+  margin-left: 20px;
+  color: #b8ed8e;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #91ed6c;
+  box-shadow: 0 0 12px #91ed6c;
+}
+
+.hero {
+  height: min(850px,100svh);
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 100px max(24px,calc((100% - 1160px)/2)) 80px;
+  overflow: hidden;
+}
+
+.hero-image,.hero-shade,.final-bg,.final-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  background: url("assets/overworld-sunset.webp") center 48%/cover;
+  transform: scale(1.04);
+  animation: slowzoom 18s ease-in-out infinite alternate;
+}
+
+.hero-shade {
+  background: linear-gradient(90deg,#0a110deF 0%,#0a110dbb 48%,#0a110d15 100%),linear-gradient(0deg,#101511 0%,transparent 34%,#10151155 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.tiny-label,.intro-tag,.pretitle,.section-note,.project-type,.art-label,.world-coords,.scroll-cue,.stat span,.unlocked {
+  font-family: "Press Start 2P",monospace;
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: .7px;
+}
+
+.tiny-label {
+  color: #c2f59c;
+}
+
+.blink {
+  display: inline-block;
+  animation: blink 1.3s steps(2) infinite;
+}
+
+.pretitle {
+  margin: 30px 0 16px;
+  color: #d5d6c8a8;
+}
+
+.hero h1 {
+  font-size: clamp(64px,10vw,132px);
+  line-height: .8;
+  letter-spacing: -.09em;
+  margin: 0 0 28px;
+  font-weight: 700;
+  text-shadow: 0 7px 30px #0008;
+}
+
+.hero h1 span {
+  color: #a7ed78;
+}
+
+.hero-copy {
+  font-size: clamp(17px,2vw,21px);
+  line-height: 1.55;
+  color: #e2e8d7;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: 1px solid #ffffff65;
+  padding: 15px 19px;
+  font-family: "Press Start 2P";
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  transition: .2s;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+}
+
+.primary {
+  background: #a6eb76;
+  color: #172313;
+  border-color: #c8ffa3;
+  box-shadow: 5px 5px #436c35;
+}
+
+.glass {
+  background: #10181188;
+  color: #f5f4e9;
+  backdrop-filter: blur(10px);
+}
+
+.world-coords {
+  position: absolute;
+  right: max(24px,calc((100% - 1160px)/2));
+  top: 115px;
+  color: #e8f1dc;
+  text-align: right;
+}
+
+.world-coords span {
+  color: #a9e986;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 38px;
+  left: max(24px,calc((100% - 1160px)/2));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dce7d2;
+}
+
+.scroll-cue span {
+  height: 30px;
+  width: 1px;
+  background: #a9e986;
+}
+
+.hero-sticker {
+  position: absolute;
+  right: 13%;
+  bottom: 18%;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #b2f27d;
+  color: #172313;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 17px "Press Start 2P";
+  transform: rotate(11deg);
+  box-shadow: 6px 7px #3d6234;
+}
+
+.hero-sticker small {
+  font-size: 9px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: .6fr 1.6fr .7fr;
+  gap: 35px;
+  padding-top: 115px;
+  padding-bottom: 120px;
+  align-items: center;
+}
+
+.intro-tag {
+  color: #8fca6b;
+}
+
+.intro-main h2,.section-top h2,.fun h2 {
+  font-size: clamp(36px,5vw,64px);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+  margin: 14px 0 20px;
+}
+
+.intro-main h2 em,.section-top h2 em,.fun h2 em,.stats-inner h2 em {
+  font-style: normal;
+  color: #a6e87a;
+}
+
+.intro-main p,.fun-left p {
+  max-width: 600px;
+  color: #b8c2b3;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #a8ed7b;
+  font: 9px "Press Start 2P";
+  border-bottom: 1px solid #a8ed7b;
+  padding-bottom: 9px;
+}
+
+.intro-side {
+  border-left: 1px solid #40513d;
+  padding: 20px 0 20px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pixel-face {
+  font: 38px "Press Start 2P";
+  color: #b0ee82;
+}
+
+.intro-side span {
+  font: 8px "Press Start 2P";
+  color: #85917e;
+}
+
+.intro-side strong {
+  font-size: 19px;
+  color: #e7f5dc;
+}
+
+.intro-side small {
+  color: #879584;
+}
+
+.world-strip {
+  height: 590px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.strip-image {
+  position: absolute;
+  inset: 0;
+  background: url("assets/cherry-village-night.webp") center 54%/cover;
+  filter: saturate(.9);
+}
+
+.world-strip:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0b110c 0%,#0b110cdd 38%,#0b110c15 100%),linear-gradient(0deg,#101511 0%,transparent 25%,transparent 80%,#101511 100%);
+}
+
+.strip-copy {
+  position: relative;
+  z-index: 1;
+  margin-left: max(24px,calc((100% - 1160px)/2));
+  max-width: 500px;
+}
+
+.strip-copy h2 {
+  font-size: clamp(52px,7vw,88px);
+  line-height: .9;
+  letter-spacing: -.08em;
+  margin: 20px 0;
+}
+
+.strip-copy h2 span {
+  color: #a9ef79;
+}
+
+.strip-copy p {
+  color: #d4ddce;
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 360px;
+}
+
+.strip-coordinate {
+  position: absolute;
+  z-index: 2;
+  right: 40px;
+  bottom: 35px;
+  font: 8px "Press Start 2P";
+  color: #e3f4d5;
+}
+
+.builds {
+  padding-top: 110px;
+  padding-bottom: 120px;
+}
+
+.section-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 38px;
+}
+
+.section-top h2 {
+  margin-bottom: 0;
+}
+
+.section-note {
+  color: #8e9a87;
+  text-align: right;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+}
+
+.project {
+  display: block;
+  background: #1a211b;
+  border: 1px solid #354435;
+  overflow: hidden;
+  transition: transform .25s,border-color .25s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: #9fe870;
+}
+
+.project-large {
+  grid-row: span 2;
+}
+
+.project-art {
+  height: 250px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.project-large .project-art {
+  height: 420px;
+}
+
+.debug-art {
+  background: radial-gradient(ellipse at 50% 48%,#296344,#142c22 65%,#0e1712);
+}
+
+.terminal {
+  width: min(75%,420px);
+  background: #101812;
+  border: 1px solid #76b66a;
+  box-shadow: 12px 12px #08100b;
+  padding: 0 0 22px;
+  transform: rotate(-4deg);
+  transition: .3s;
+}
+
+.project:hover .terminal {
+  transform: rotate(0) scale(1.04);
+}
+
+.terminal-bar {
+  height: 35px;
+  border-bottom: 1px solid #36543a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.terminal-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ce878;
+}
+
+.terminal-bar span {
+  margin-left: auto;
+  color: #83977d;
+  font: 8px monospace;
+}
+
+.terminal-text {
+  font: 13px/2 monospace;
+  padding: 23px;
+  color: #c3d5bc;
+}
+
+.terminal-text b {
+  color: #ffb46b;
+}
+
+.terminal-text span {
+  color: #9fee7d;
+}
+
+.terminal-progress {
+  height: 5px;
+  background: #273c2b;
+  margin-top: 15px;
+}
+
+.terminal-progress i {
+  display: block;
+  width: 78%;
+  height: 100%;
+  background: #91df70;
+}
+
+.art-label {
+  position: absolute;
+  left: 18px;
+  bottom: 15px;
+  color: #e1f4d4;
+}
+
+.type-art {
+  background: linear-gradient(140deg,#20254b,#4b5ca3 55%,#9cb6ed);
+}
+
+.type-visual {
+  font-size: clamp(50px,7vw,82px);
+  font-weight: 700;
+  line-height: .83;
+  letter-spacing: -.09em;
+  text-shadow: 5px 6px #242d5a;
+}
+
+.type-visual span {
+  color: #aaf4e6;
+}
+
+.lab-art {
+  background: linear-gradient(140deg,#392c18,#94642e 60%,#f1c36d);
+}
+
+.lab-orb {
+  font-size: 120px;
+  color: #fff0a2;
+  text-shadow: 0 0 35px #fff3a4;
+  animation: spin 18s linear infinite;
+}
+
+.lab-caption {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  font: 9px "Press Start 2P";
+  line-height: 2;
+  color: #fff0c6;
+}
+
+.project-info {
+  padding: 22px 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-type {
+  font-size: 8px;
+  color: #8fbc78;
+}
+
+.project-info h3 {
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  margin: 8px 0 3px;
+}
+
+.project-info p {
+  color: #aeb9a8;
+  font-size: 14px;
+  margin: 0;
+}
+
+.open-arrow {
+  font-size: 28px;
+  color: #a5e97b;
+}
+
+.stats-band {
+  background: #c3f28e;
+  color: #182314;
+  padding: 46px 0;
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3,1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.stats-inner .intro-tag {
+  color: #486b36;
+}
+
+.stats-inner h2 {
+  font-size: 32px;
+  line-height: 1;
+  margin: 12px 0 0;
+  letter-spacing: -2px;
+}
+
+.stats-inner h2 em {
+  color: #4a7835;
+}
+
+.stat {
+  border-left: 1px solid #789d5f;
+  padding-left: 22px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 49px;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.stat span {
+  font-size: 8px;
+  color: #4c623e;
+}
+
+.fun {
+  padding-top: 115px;
+  padding-bottom: 125px;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 60px;
+}
+
+.fun h2 {
+  font-size: clamp(44px,6vw,72px);
+}
+
+.achievements {
+  display: grid;
+  gap: 10px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1a231b;
+  border: 1px solid #354735;
+  padding: 15px 17px;
+}
+
+.ach-icon {
+  font-size: 25px;
+  width: 38px;
+  text-align: center;
+}
+
+.achievement div {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+}
+
+.achievement b {
+  font: 9px "Press Start 2P";
+  color: #e9f3e1;
+}
+
+.achievement small {
+  color: #9aa896;
+  font-size: 12px;
+}
+
+.unlocked {
+  font-size: 7px;
+  color: #a7eb79;
+}
+
+.chest {
+  margin-top: 12px;
+  padding: 18px;
+  background: #27351f;
+  border: 1px dashed #91c46f;
+  color: #eaf4e3;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.chest>span {
+  font-size: 30px;
+}
+
+.chest b {
+  font: 9px "Press Start 2P";
+}
+
+.chest small {
+  width: 100%;
+  padding-left: 45px;
+  color: #a8b89f;
+}
+
+.chest:hover {
+  background: #34472a;
+}
+
+.chest-result {
+  color: #b9f28d;
+  font-size: 14px;
+  min-height: 22px;
+}
+
+.final-scene {
+  height: 560px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.final-bg {
+  background: url("assets/cherry-village-night.webp") center/cover;
+  filter: saturate(.85);
+}
+
+.final-overlay {
+  background: #0c110cc9;
+}
+
+.final-content {
+  position: relative;
+  z-index: 1;
+  padding: 25px;
+}
+
+.final-content h2 {
+  font-size: clamp(42px,7vw,78px);
+  line-height: .95;
+  letter-spacing: -.07em;
+  margin: 22px 0 30px;
+}
+
+.final-content>p {
+  color: #b6c2ad;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+footer {
+  min-height: 90px;
+  padding: 20px max(24px,calc((100% - 1160px)/2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  color: #899585;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+footer>a:last-child {
+  color: #b3ed8b;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%,20px);
+  opacity: 0;
+  background: #c2f28c;
+  color: #172313;
+  padding: 13px 18px;
+  font: 9px "Press Start 2P";
+  z-index: 30;
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+@keyframes slowzoom {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: .2;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width:800px) {
+  .nav {
+    padding: 0 20px;
+  }
+
+  .hero {
+    min-height: 700px;
+    height: 90svh;
+    padding: 100px 24px 70px;
+  }
+
+  .hero-image {
+    background-position: 58% center;
+  }
+
+  .hero-shade {
+    background: linear-gradient(90deg,#0a110deF,#0a110d88 80%),linear-gradient(0deg,#101511,transparent 40%);
+  }
+
+  .hero-sticker {
+    right: 8%;
+    bottom: 13%;
+    width: 75px;
+    height: 75px;
+    font-size: 13px;
+  }
+
+  .world-coords {
+    top: auto;
+    bottom: 88px;
+    right: 24px;
+    font-size: 7px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 75px;
+    padding-bottom: 80px;
+  }
+
+  .intro-tag {
+    grid-column: 1/-1;
+  }
+
+  .intro-main {
+    grid-column: 1/-1;
+  }
+
+  .intro-side {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid #40513d;
+    padding: 20px 0 0;
+  }
+
+  .world-strip {
+    height: 550px;
+  }
+
+  .strip-copy {
+    margin-left: 24px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-large {
+    grid-row: auto;
+  }
+
+  .project-large .project-art {
+    height: 300px;
+  }
+
+  .stats-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-inner>div:first-child {
+    grid-column: 1/-1;
+  }
+
+  .stat {
+    padding: 10px 0 10px 15px;
+  }
+
+  .fun {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .section-top {
+    display: block;
+  }
+
+  .section-note {
+    text-align: left;
+    margin-top: 20px;
+  }
+
+  .builds {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .final-scene {
+    height: 500px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+  }
+
+  .nav-right {
+    font-size: 8px;
+  }
+
+  .nav-right a {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width:430px) {
+  .nav-right {
+    gap: 7px;
+  }
+
+  .nav-right a {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 68px;
+  }
+
+  .hero-copy {
+    font-size: 16px;
+  }
+
+  .button {
+    font-size: 8px;
+    padding: 13px;
+  }
+
+  .project-info h3 {
+    font-size: 25px;
+  }
+
+  .achievement {
+    gap: 9px;
+    padding: 13px 10px;
+  }
+
+  .achievement b {
+    font-size: 7px;
+  }
+
+  .achievement small {
+    font-size: 11px;
+  }
+
+  .unlocked {
+    font-size: 6px;
+  }
+
+  .stats-inner h2 {
+    font-size: 27px;
+  }
+
+  .stat strong {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
