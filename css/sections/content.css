@@ -28,7 +28,7 @@
 .strip-image {
   position: absolute;
   inset: 0;
-  background: url("assets/cherry-village-night.webp") center 54%/cover;
+  background: url("../../assets/cherry-village-night.webp") center 54%/cover;
   filter: saturate(.9);
 }
 
