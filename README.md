@@ -1,4 +1,4 @@
-# Nirmal — Developer Portfolio
+# Nirmal — Developer Portfolio 
  
 **Frontend Developer | JavaScript Enthusiast | Independent Builder**
  
